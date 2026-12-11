@@ -88,7 +88,7 @@ This regenerates the twelve configured projects and replaces custom edits; prese
 
 ## GitHub Pages
 
-Deployment to https://github.com/Kumar1199/sarabjeet-Singh has been authorized by the owner. The configured Pages URL is https://kumar1199.github.io/sarabjeet-Singh/. Deployment status is available in the repository Actions tab. Setup steps:
+Deployment to https://github.com/sarabjeetfilms/sarabjeetfilms.github.io has been authorized by the owner. The configured Pages URL is https://sarabjeetfilms.github.io/. Deployment status is available in the repository Actions tab. Setup steps:
 
 1. Create a public GitHub repository.
 2. Push the project source code.
@@ -105,7 +105,7 @@ git init
 git add .
 git commit -m "Build cinematic portfolio"
 git branch -M main
-git remote add origin https://github.com/Kumar1199/sarabjeet-Singh.git
+git remote add origin https://github.com/sarabjeetfilms/sarabjeetfilms.github.io.git
 git push -u origin main
 ```
 
