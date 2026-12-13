@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
 // Portfolio regression checks start after the separately tested entrance.
 test.beforeEach(async ({ page, browserName }) => {
-  await page.addInitScript(() => sessionStorage.setItem('sarabjeet.camera-intro.v1', 'done'));
+  await page.route('**/src/config/cameraIntro.ts', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/enabled:\s*true/, 'enabled: false') });
+  });
   if (browserName !== 'chromium') await page.route('**/videos/*.mp4', route => route.abort());
 });
 test('gallery, missing-media fallback and navigation', async ({ page }) => {

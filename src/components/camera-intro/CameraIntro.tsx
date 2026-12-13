@@ -11,7 +11,7 @@ function eligible(ignoreSession = false) {
       hash: ignoreSession ? '' : location.hash, width: innerWidth,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       saveData: !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
-      completed: !ignoreSession && sessionStorage.getItem(config.sessionKey) === 'done',
+      completed: !ignoreSession && config.playOncePerSession && sessionStorage.getItem(config.sessionKey) === 'done',
     });
   } catch { return false; } // Storage restrictions must never block the portfolio.
 }
@@ -64,7 +64,7 @@ export default function CameraIntro({ children }: { children: ReactNode }) {
       gsap.killTweensOf(text);
       gsap.set(text, { clearProps: 'all' });
       unlock();
-      try { sessionStorage.setItem(config.sessionKey, 'done'); } catch { /* No storage needed to finish. */ }
+      try { if (config.playOncePerSession) sessionStorage.setItem(config.sessionKey, 'done'); } catch { /* No storage needed to finish. */ }
       setActive(false);
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();

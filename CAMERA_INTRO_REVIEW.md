@@ -1,3 +1,5 @@
+Current playback setting: the entrance plays on every homepage refresh. Session storage is read/written only if once-per-session mode is explicitly enabled. Direct section links and reduced-motion/data-saving settings retain their bypass behavior.
+
 # Local camera entrance review
 
 These notes record the original local review. The owner subsequently authorized deploying this camera-screen entrance and brighter gold designation to https://sarabjeetfilms.github.io/. The experimental photo-print/scroll effects were rolled back and are not included. Review screenshots remain ignored local artifacts.
@@ -20,7 +22,7 @@ Edit `src/config/cameraIntro.ts`:
 | --- | --- | --- |
 | `enabled` | `true` | Set false to disable the entrance entirely. |
 | `duration` | `4` | Total seconds; clamped to at least one second. |
-| `playOncePerSession` | `true` | Session completion prevents repeats on refresh. Set false to replay each homepage load. |
+| `playOncePerSession` | `false` | Every homepage refresh plays the intro. Set true for once-per-tab behavior. |
 | `skipOnDeepLink` | `true` | `#about`, `#work`, `#contact` and other fragments bypass the intro. `#home` is eligible. |
 | `showSkipButton` | `true` | Keyboard-accessible bottom-right Skip Intro. |
 | `showReplayButton` | `false` | Optional footer Replay Intro control; reuses the same video. |

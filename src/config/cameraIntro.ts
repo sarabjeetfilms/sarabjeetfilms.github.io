@@ -1,7 +1,7 @@
 export const cameraIntroConfig = {
   enabled: true,
   duration: 4,
-  playOncePerSession: true,
+  playOncePerSession: false,
   skipOnDeepLink: true,
   showSkipButton: true,
   showReplayButton: false,

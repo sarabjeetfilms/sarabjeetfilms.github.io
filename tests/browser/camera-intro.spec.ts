@@ -6,7 +6,7 @@ test.beforeEach(async ({ page, browserName }) => {
   if (browserName !== 'chromium') await page.route('**/videos/*.mp4', route => route.abort());
 });
 
-test('first visit enters the same hero video, then reload bypasses the intro', async ({ page, browserName }) => {
+test('first visit enters the same hero video, then reload plays the intro again', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Native H.264 continuity is verified with Chromium on this Windows host.');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'playing');
@@ -22,18 +22,20 @@ test('first visit enters the same hero video, then reload bypasses the intro', a
   expect(await page.evaluate(() => document.documentElement.style.overflow)).not.toBe('hidden');
   await expect(page.getByRole('navigation')).toBeVisible();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'complete', { timeout: 8000 });
-  await expect(page.locator('.camera-rig')).toHaveCount(0);
+  await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'playing');
+  await page.getByRole('button', { name: 'SKIP INTRO' }).click();
+  await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'complete');
 });
 
-test('camera takeover completes with blocked media and session storage prevents repeats', async ({ page }) => {
+test('camera takeover completes with blocked media and refresh plays it again', async ({ page }) => {
   await page.route('**/videos/*.mp4', route => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'playing');
   await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'complete', { timeout: 8000 });
   await expect(page.locator('.hero-poster')).toBeVisible();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.camera-rig')).toHaveCount(0);
+  await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'playing');
+  await page.getByRole('button', { name: 'SKIP INTRO' }).click();
 });
 
 test('keyboard skip immediately unlocks the existing page and restores focus', async ({ page }) => {
@@ -132,7 +134,8 @@ test('unavailable session storage and WebGL still leave a usable portfolio', asy
     Object.defineProperty(window, 'WebGLRenderingContext', { value: undefined });
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.camera-rig')).toHaveCount(0);
+  await expect(page.locator('.camera-entry')).toHaveAttribute('data-intro-state', 'playing');
+  await page.getByRole('button', { name: 'SKIP INTRO' }).click();
   await expect(page.getByRole('navigation')).toBeVisible();
   await page.getByRole('link', { name: 'EXPLORE MY WORK' }).click();
   await expect(page).toHaveURL(/#work$/);

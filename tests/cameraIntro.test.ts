@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { cameraIntroConfig, screenClip, screenToHero, shouldPlayCameraIntro } from '../src/config/cameraIntro';
 const visit = { hash: '', width: 1440, reducedMotion: false, saveData: false, completed: false };
 describe('camera entrance eligibility', () => {
-  it('runs for a new homepage visit, while respecting sessions and shared sections', () => {
+  it('repeats homepage visits by default, with optional session limits and shared-section bypass', () => {
     expect(shouldPlayCameraIntro(visit)).toBe(true);
     expect(shouldPlayCameraIntro({ ...visit, hash: '#home' })).toBe(true);
     for (const hash of ['#work', '#about', '#contact']) expect(shouldPlayCameraIntro({ ...visit, hash })).toBe(false);
-    expect(shouldPlayCameraIntro({ ...visit, completed: true })).toBe(false);
-    expect(shouldPlayCameraIntro({ ...visit, completed: true }, { ...cameraIntroConfig, playOncePerSession: false })).toBe(true);
+    expect(shouldPlayCameraIntro({ ...visit, completed: true })).toBe(true);
+    expect(shouldPlayCameraIntro({ ...visit, completed: true }, { ...cameraIntroConfig, playOncePerSession: true })).toBe(false);
   });
   it('bypasses motion/data restrictions and supports disabling mobile or all intros', () => {
     expect(shouldPlayCameraIntro({ ...visit, reducedMotion: true })).toBe(false);

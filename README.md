@@ -1,6 +1,6 @@
 # Sarabjeet Singh — Cinematographer & Director
 
-Local camera entrance enhancement: see [CAMERA_INTRO_REVIEW.md](CAMERA_INTRO_REVIEW.md) for configuration, implementation trade-offs, test coverage and screenshots. The owner has approved publishing this camera-screen version to the existing GitHub Pages site. Start `npm.cmd run dev` to review it locally; a new tab session plays the entrance once.
+Local camera entrance enhancement: see [CAMERA_INTRO_REVIEW.md](CAMERA_INTRO_REVIEW.md) for configuration, implementation trade-offs, test coverage and screenshots. The owner has approved publishing this camera-screen version to the existing GitHub Pages site. Start `npm.cmd run dev` to review it locally; the entrance plays on every homepage refresh.
 
 A static cinematic portfolio built with React, Vite, TypeScript, Tailwind CSS, GSAP, Lucide React and native HTML5 video. Dark editorial design, responsive twelve-film gallery, accessible navigation and a GitHub Pages workflow. No backend, API key or paid service is required.
 
@@ -167,3 +167,5 @@ npm.cmd run prepare-media -- "C:\path\to\about-video.mp4" --about
 The script updates `aboutVideo` and `aboutPoster` in `src/data/profile.ts`. Contact uses accessible icon links for email, phone, WhatsApp, Instagram and YouTube. WhatsApp points to the configured phone number, +917696465005. Link destinations remain centralized in profile configuration.
 
 The Work gallery initially shows six films. SHOW MORE reveals the next six in the configured order; the button disappears when all projects are visible.
+
+The camera introduction now plays on every homepage refresh (`playOncePerSession: false`). Shared section links, reduced-motion and data-saving preferences still bypass it.
