@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+// Portfolio regression checks start after the separately tested entrance.
+test.beforeEach(async ({ page, browserName }) => {
+  await page.addInitScript(() => sessionStorage.setItem('sarabjeet.camera-intro.v1', 'done'));
+  if (browserName !== 'chromium') await page.route('**/videos/*.mp4', route => route.abort());
+});
 test('gallery, missing-media fallback and navigation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

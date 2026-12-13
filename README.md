@@ -1,5 +1,7 @@
 # Sarabjeet Singh — Cinematographer & Director
 
+Local camera entrance enhancement: see [CAMERA_INTRO_REVIEW.md](CAMERA_INTRO_REVIEW.md) for configuration, implementation trade-offs, test coverage and screenshots. The owner has approved publishing this camera-screen version to the existing GitHub Pages site. Start `npm.cmd run dev` to review it locally; a new tab session plays the entrance once.
+
 A static cinematic portfolio built with React, Vite, TypeScript, Tailwind CSS, GSAP, Lucide React and native HTML5 video. Dark editorial design, responsive twelve-film gallery, accessible navigation and a GitHub Pages workflow. No backend, API key or paid service is required.
 
 ## Run locally
